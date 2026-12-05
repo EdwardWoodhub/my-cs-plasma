@@ -46,7 +46,7 @@ jobs:
           echo "ACTOR_LOWER=${ACTOR_LOWER}" >> $GITHUB_ENV
 
       - name: Install Cosign (Sigstore)
-        uses: sigstore/cosign-installer@v3.5.0
+        uses: sigstore/cosign-installer@v4.1.2
 
       # =========================================================================
       # 2. 登录容器仓库 (GHCR & 阿里云 ACR)

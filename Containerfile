@@ -14,7 +14,7 @@ RUN dnf install -y --setopt=install_weak_deps=False \
         https://mirrors.rpmfusion.org/nonfree/el/rpmfusion-nonfree-release-10.noarch.rpm
 
 # 3. 安装指定的 RPM 软件包
-RUN dnf install -y --nobest --enablerepo=epel-testing \
+RUN dnf install -y --nobest --skip-broken \
     7zip \
     adwaita-cursor-theme \
     adwaita-icon-theme \

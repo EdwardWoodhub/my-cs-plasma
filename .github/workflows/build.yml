@@ -181,31 +181,4 @@ jobs:
             --creds "${{ env.ACTOR_LOWER }}:${{ secrets.GITHUB_TOKEN }}" \
             "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:live-iso"
 
-      - name: Sync ISO Container Image to Aliyun ACR
-        if: |
-          (github.event_name != 'workflow_dispatch' || inputs.build_iso == true) &&
-          ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
-        run: |
-          echo "Syncing ISO container image to Aliyun ACR via skopeo..."
-          skopeo copy \
-            --src-creds "${{ env.ACTOR_LOWER }}:${{ secrets.GITHUB_TOKEN }}" \
-            --dest-creds "${{ secrets.ALIYUN_ACR_USERNAME }}:${{ secrets.ALIYUN_ACR_PASSWORD }}" \
-            --dest-compress-format gzip \
-            --format v2s2 \
-            docker://${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:live-iso \
-            docker://${{ secrets.ALIYUN_ACR_REGISTRY }}/${{ env.ACTOR_LOWER }}/${{ env.IMAGE_NAME }}:live-iso
-
-      # =========================================================================
-      # 7. 同步基础 OS 镜像到阿里云 ACR（置于最后）
-      # =========================================================================
-      - name: Sync OCI Image from GHCR to Aliyun ACR
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
-        run: |
-          echo "Syncing ${{ env.IMAGE_NAME }}:latest to Aliyun ACR..."
-          skopeo copy \
-            --src-creds "${{ env.ACTOR_LOWER }}:${{ secrets.GITHUB_TOKEN }}" \
-            --dest-creds "${{ secrets.ALIYUN_ACR_USERNAME }}:${{ secrets.ALIYUN_ACR_PASSWORD }}" \
-            --dest-compress-format gzip \
-            --format v2s2 \
-            docker://${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest \
-            docker://${{ secrets.ALIYUN_ACR_REGISTRY }}/${{ env.ACTOR_LOWER }}/${{ env.IMAGE_NAME }}:latest
+      
